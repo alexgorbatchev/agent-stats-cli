@@ -126,6 +126,7 @@ fn help_options() -> HelpOptions {
     .map(|(name, description)| Spec { name: name.into(), description: description.into() })
     .collect();
     HelpOptions {
+        disable_completion: true,
         catalog: [
             (
                 NAME.into(),

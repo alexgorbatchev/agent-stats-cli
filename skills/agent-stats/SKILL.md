@@ -4,9 +4,13 @@ description: "Use when answering questions about how AI coding agents were used 
 author: "Alex Gorbatchev"
 metadata:
   created_on: 2026-11-03 10:39
-  last_modified: 2026-11-25 05:12
+  last_modified: 2026-11-29 09:55
   status: current
 ---
+
+## Install the skill
+
+Run `agent-stats skill install <dir>` to fetch the configured skill and its companion files using Git. It creates missing parent directories, rejects an existing `<dir>/agent-stats`, and prints `installed: <path>` on success. Run `agent-stats help skill install` for argument help.
 
 ## Execution rules
 
