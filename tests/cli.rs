@@ -93,6 +93,10 @@ fn parses_local_dates_and_relative_since_values_in_the_cli() {
 #[test]
 fn handles_empty_reports_in_all_modes() {
     let home = Home::empty();
+    home.write(
+        ".cursor/projects/work/agent-transcripts/unsupported.jsonl",
+        r#"{"role":"user","message":"unsupported transcript"}"#,
+    );
     let args = ["usage", "skills"];
     assert_eq!(stdout(&home, &args, true), "");
     assert_eq!(
@@ -160,6 +164,7 @@ fn reports_invalid_arguments_on_stderr() {
     let home = Home::empty();
     for (flags, expected) in [
         (&["--harness", "nope"][..], "unknown harness \"nope\""),
+        (&["--harness", "cursor"][..], "unknown harness \"cursor\""),
         (&["--since", "-1h"][..], "the duration must not be negative"),
         (&["--since", "nonsense"][..], "invalid --since \"nonsense\""),
         (

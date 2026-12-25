@@ -10,12 +10,12 @@ name = "agent-stats"
 path = "src/main.rs"
 
 [dependencies]
-agent-parser = { git = "https://github.com/alexgorbatchev/agent-parser.git", rev = "f5510c8c2881fe35055d80ee99b1ce4124b02670" }
+agent-parser = { git = "https://github.com/alexgorbatchev/agent-parser.git", rev = "06c363170e25762865a3194728f1b9dfcf269e83" }
 chrono = { version = "0.4", default-features = false, features = ["std", "clock"] }
 clap = { version = "4", features = ["string"] }
 clap_complete = "4"
-cli-command-kit = { git = "https://github.com/alexgorbatchev/cli-command-kit-rust.git", rev = "8f4941c04d0b34f94c000dad61c11c307380ea93" }
-comfy-table = "7"
+cli-command-kit = { git = "https://github.com/alexgorbatchev/cli-command-kit-rust.git", rev = "775644e5995526d56377c695bb55904b4fafdc0b" }
+comfy-table = "8"
 ctrlc = "3"
 csv = "1"
 dirs = "7"
@@ -26,6 +26,6 @@ serde_json = "1"
 
 [dev-dependencies]
 chrono-tz = "0.10"
-rusqlite = { version = "0.39", features = ["bundled"] }
+rusqlite = { version = "0.44", features = ["bundled"] }
 tempfile = "3"
-zstd = "0.13"
+zstd = "0.14"

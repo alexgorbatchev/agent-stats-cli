@@ -1,6 +1,8 @@
 use crate::scan::{Report, Tally};
 use cli_command_kit::{Mode, fold_home, fold_message, terminal_width};
-use comfy_table::{ContentArrangement, Table, TableComponent, presets::UTF8_FULL_CONDENSED};
+use comfy_table::{
+    ContentArrangement, ContentLineStyle, LineStyle, Table, presets::UTF8_FULL_CONDENSED,
+};
 use serde::Serialize;
 use std::{
     collections::HashSet,
@@ -101,14 +103,15 @@ pub fn report(
         );
     }
 
+    let solid_columns = ContentLineStyle::new('│', '│', '│');
+    let style = UTF8_FULL_CONDENSED
+        .header_lines(solid_columns)
+        .header_separator(LineStyle::new('├', '─', '┼', '┤'))
+        .content_lines(solid_columns);
     let mut table = Table::new();
     table
-        .load_preset(UTF8_FULL_CONDENSED)
-        .set_style(TableComponent::LeftHeaderIntersection, '├')
-        .set_style(TableComponent::HeaderLines, '─')
-        .set_style(TableComponent::MiddleHeaderIntersections, '┼')
-        .set_style(TableComponent::RightHeaderIntersection, '┤')
-        .set_style(TableComponent::VerticalLines, '│')
+        .load_style(style)
+        .set_truncation_indicator("...")
         .set_header(if by_harness {
             vec!["Skill", "Harness", "Model", "User", "Total"]
         } else {

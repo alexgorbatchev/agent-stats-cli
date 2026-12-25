@@ -87,12 +87,15 @@ impl Home {
             "CODEX_HOME",
             "CODEX_SESSIONS_DIR",
             "PI_CODING_AGENT_DIR",
+            "PI_CODING_AGENT_SESSION_DIR",
             "PI_SESSIONS_DIR",
             "OPENCODE_DB_PATH",
             "OPENCODE_DB",
             "XDG_DATA_HOME",
             "AGY_SESSIONS_DIR",
             "GEMINI_HOME",
+            "CURSOR_DATA_DIR",
+            "T3CODE_HOME",
             "COLUMNS",
         ] {
             cmd.env_remove(key);

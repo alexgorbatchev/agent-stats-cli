@@ -8,6 +8,13 @@ use std::{ffi::OsString, io::Write, path::Path, sync::atomic::AtomicBool, time::
 
 const NAME: &str = "agent-stats";
 const VERSION: &str = env!("CARGO_PKG_VERSION");
+const SUPPORTED_HARNESSES: [Harness; 5] = [
+    Harness::ClaudeCode,
+    Harness::Codex,
+    Harness::Pi,
+    Harness::Opencode,
+    Harness::Agy,
+];
 const SHELLS: [clap_complete::Shell; 4] = [
     clap_complete::Shell::Bash,
     clap_complete::Shell::Zsh,
@@ -270,14 +277,20 @@ fn harnesses(matches: &ArgMatches) -> Result<Vec<Harness>, Box<dyn std::error::E
                 } else {
                     &normalized
                 };
-                let harness = harness.parse().map_err(|_| {
-                    format!("unknown harness {value:?}: use one of claude-code, codex, pi, opencode, agy")
-                })?;
+                let harness = SUPPORTED_HARNESSES
+                    .into_iter()
+                    .find(|supported| supported.as_str() == harness)
+                    .ok_or_else(|| {
+                        format!("unknown harness {value:?}: use one of claude-code, codex, pi, opencode, agy")
+                    })?;
                 if !selected.contains(&harness) {
                     selected.push(harness);
                 }
             }
         }
+    }
+    if selected.is_empty() {
+        selected.extend(SUPPORTED_HARNESSES);
     }
     Ok(selected)
 }
@@ -390,7 +403,7 @@ mod tests {
         scan::scan(
             &DiscoverOptions {
                 home: home.path().into(),
-                harnesses: Vec::new(),
+                harnesses: SUPPORTED_HARNESSES.to_vec(),
             },
             0,
             &AtomicBool::new(false),
